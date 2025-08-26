@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/logo1.png">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="assets/logo1.png" alt="Logo" class="logo">
+      <span class="brand-name">Ecos</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-link" data-section="inicio">Inicio</button>
+      <button class="nav-link" data-section="diario">Mi Diario</button>
+      <button class="nav-link" data-section="foro">Foro</button>
+      <button class="nav-link" data-section="frases">Frases</button>
+      <button class="nav-link" data-section="chat">Chat con Amigo</button>
+      <button class="nav-link" data-section="config">Configuración</button>
+      <button class="nav-link" data-section="acerca">Acerca de</button>
+    </nav>
+    <div class="header-controls">
+      <button id="theme-toggle" class="icon-btn">
+        <span id="theme-icon">🌙</span>
+      </button>
+      <button id="logoutBtn" class="btn outline small">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="inicio" class="section">
+      <div class="card uniform-card">
+        <h2>Frase motivacional del día</h2>
+        <p id="homeFrase">Cargando frase...</p>
+      </div>
+      <div class="card uniform-card">
+        <h2>Bienvenido a Ecos</h2>
+        <p id="welcomeMsg">Hola, usuario 👋</p>
+        <p>Ecos es tu espacio digital: escribe lo que sientes, comparte con la comunidad y encuentra motivación cada día ✨</p>
+        <p id="stats">Estadísticas cargando...</p>
+      </div>
+      <div class="card uniform-card">
+        <h2>Consejos rápidos</h2>
+        <ul>
+          <li>Empieza tu día con una entrada positiva.</li>
+          <li>Comparte en el foro para conectar con otros.</li>
+          <li>Usa el chat para desahogarte.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="diario" class="section">
+      <div class="card uniform-card centered-card">
+        <h2>Escribir entrada</h2>
+        <textarea id="entradaTextarea" placeholder="¿Qué sientes hoy?"></textarea>
+        <div class="entry-controls">
+          <label>
+            <input type="checkbox" id="shareCheck">
+            Compartir en el foro
+          </label>
+          <button id="saveEntryBtn" class="btn">Guardar</button>
+        </div>
+        <div id="diaryMsg" class="msg"></div>
+      </div>
+      <div class="card uniform-card">
+        <h2>Mis entradas</h2>
+        <ul id="misEntradas"></ul>
+      </div>
+    </section>
+
+    <section id="foro" class="section">
+      <div class="card uniform-card">
+        <h2>Foro comunitario</h2>
+        <ul id="foroLista"></ul>
+        <div id="foroMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <section id="frases" class="section">
+      <div class="card uniform-card">
+        <h2>Frases motivacionales</h2>
+        <div class="frase-container">
+          <img src="assets/positive1.jpg" alt="Positive Image" class="frase-image">
+          <p id="fraseDisplay">Cargando...</p>
+          <img src="assets/positive2.jpg" alt="Positive Image" class="frase-image">
+        </div>
+        <button id="newFraseBtn" class="btn">Nueva frase</button>
+      </div>
+    </section>
+
+    <section id="chat" class="section">
+      <div class="card uniform-card">
+        <h2>Chat con Amigo</h2>
+        <ul id="chatMessages" class="chat-messages"></ul>
+        <textarea id="chatInput" placeholder="Escribe aquí..."></textarea>
+        <button id="sendChatBtn" class="btn">Enviar</button>
+        <div id="chatMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <section id="config" class="section">
+      <div class="card uniform-card profile-card">
+        <h2>Perfil</h2>
+        <p id="profileInfo">Cargando...</p>
+      </div>
+      <div class="card uniform-card profile-card">
+        <h2>Editar Perfil</h2>
+        <form id="editProfileForm">
+          <label>Alias</label>
+          <input id="editAlias" type="text">
+          <label>Email</label>
+          <input id="editEmail" type="email">
+          <label>Teléfono (opcional)</label>
+          <input id="editPhone" type="tel">
+          <button class="btn" type="submit">Guardar Cambios</button>
+        </form>
+        <div id="profileMsg" class="msg"></div>
+      </div>
+      <div class="card uniform-card">
+        <h2>Configuración</h2>
+        <button id="deleteEntriesBtn" class="btn">Eliminar todas mis entradas</button>
+        <button id="deleteAccountBtn" class="btn">Eliminar mi cuenta</button>
+        <div id="configMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <section id="acerca" class="section">
+      <div class="card uniform-card">
+        <h2>Acerca de Ecos</h2>
+        <p>Ecos es un prototipo desarrollado como un espacio digital. Aquí puedes reflexionar, compartir y motivarte.</p>
+        <p>Retroalimentación: oquelpedro4@gmail.com</p>
+        <p>Versión 1.0 - Desarrollado para inspirar y conectar.</p>
+      </div>
+      <div class="card uniform-card">
+        <h2>Contactos de Apoyo</h2>
+        <ul id="helpList"></ul>
+        <p>Si necesitas hablar con alguien, usa estos recursos generales.</p>
+      </div>
+      <div class="card uniform-card centered-card">
+        <h2>Feedback</h2>
+        <textarea id="feedbackTextarea" placeholder="Envía tu retroalimentación..."></textarea>
+        <button id="sendFeedbackBtn" class="btn">Enviar</button>
+        <div id="feedbackMsg" class="msg"></div>
+      </div>
+      <button id="demoBtn" class="btn">Generar datos demo</button>
+      <div id="demoMsg" class="msg"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Ecos © 2025
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

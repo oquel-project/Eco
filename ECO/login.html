@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecos - Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/logo1.png">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <img src="assets/logo1.png" alt="Logo" class="logo">
+    <h1 class="app-title">Ecos</h1>
+    <p class="subtitle">Tu Diario Digital</p>
+    <div id="loginMsg" class="msg"></div>
+
+    <form id="loginForm">
+      <label>Alias</label>
+      <input id="loginAlias" type="text" required>
+      <label>Contraseña</label>
+      <input id="loginPass" type="password" required>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="hint">¿No tienes cuenta? <a href="#" id="registerLink">Regístrate</a></p>
+    </form>
+
+    <form id="registerForm" style="display:none;">
+      <label>Alias</label>
+      <input id="regAlias" type="text" required>
+      <label>Correo (opcional)</label>
+      <input id="regEmail" type="email">
+      <label>Teléfono (opcional)</label>
+      <input id="regPhone" type="tel">
+      <label>Contraseña</label>
+      <input id="regPass" type="password" required>
+      <button class="btn" type="submit">Crear cuenta</button>
+      <p class="hint">¿Ya tienes cuenta? <a href="#" id="loginLink">Inicia sesión</a></p>
+    </form>
+
+    <button id="theme-toggle" class="icon-btn" style="position: absolute; top: 10px; right: 10px;">
+      <span id="theme-icon">🌙</span>
+    </button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
